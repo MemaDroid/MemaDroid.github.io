@@ -110,7 +110,7 @@ function palette(){const i=dlg.firstChild,out=dlg.lastChild;const items=D.repos.
 dlg.onclick=e=>{if(e.target==dlg)dlg.close()};
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.code=='KeyK'){e.preventDefault();if(!dlg.open)palette()}});
 let news='';
-fetch('https://api.github.com/users/MemaDroid/repos?per_page=100').then(r=>r.ok?r.json():Promise.reject()).then(a=>{const fresh=[];a.forEach(x=>{const r=D.repos.find(r=>r.name==x.name);if(!r)fresh.push(ext(x.html_url,E(x.name)));else{r.stars=x.stargazers_count;r.desc=x.description||''}});
+fetch('https://api.github.com/users/MemaDroid/repos?per_page=100').then(r=>r.ok?r.json():Promise.reject()).then(a=>{const fresh=[];a.forEach(x=>{const r=D.repos.find(r=>r.name==x.name);if(!r&&x.name.toLowerCase()=='memadroid.github.io')return;if(!r)fresh.push(ext(x.html_url,E(x.name)));else{r.stars=x.stargazers_count;r.desc=x.description||''}});
  if(fresh.length)news='<p class="panel">Новые репозитории на GitHub: '+fresh.join(' ')+'</p>';if(!location.hash||location.hash=='#home')route()}).catch(()=>{});
 const ACC=['#4a3df0','#0a8f6a','#d6336c','#c25e00'];
 function paint(c){const s=document.documentElement.style;if(!ACC.includes(c))return;s.setProperty('--acc',c);s.setProperty('--on','#fff');store.set('acc',c)}
